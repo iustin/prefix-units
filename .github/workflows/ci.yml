@@ -49,6 +49,18 @@ jobs:
         include:
           - os: macos-latest
             ghc: 'latest'
+          # GHC 9.2 and 9.4 link with -fuse-ld=gold, and ubuntu-latest
+          # (Ubuntu 26.04) no longer ships gold, so build these two on
+          # the previous LTS image instead.
+          - os: ubuntu-24.04
+            ghc: '9.2'
+          - os: ubuntu-24.04
+            ghc: '9.4'
+        exclude:
+          - os: ubuntu-latest
+            ghc: '9.2'
+          - os: ubuntu-latest
+            ghc: '9.4'
 
     steps:
       - name: Checkout

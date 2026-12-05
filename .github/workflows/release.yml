@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Haskell
-        uses: haskell-actions/setup@v2
+        uses: haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d # v2.12.1
         with:
           ghc-version: "latest"
           cabal-version: "latest"
@@ -37,7 +37,7 @@ jobs:
       # publish: false uploads a candidate. Publishing it on Hackage
       # is a separate, permanent step.
       - name: Upload candidate
-        uses: haskell-actions/hackage-publish@v1.1
+        uses: haskell-actions/hackage-publish@73c1489054aa60b7aa082cdde9b51502d960c0e1 # v1.1
         with:
           hackageServer: https://hackage.haskell.org
           hackageToken: ${{ secrets.HACKAGE_AUTH_TOKEN }}

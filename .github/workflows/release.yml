@@ -37,7 +37,7 @@ jobs:
       # publish: false uploads a candidate. Publishing it on Hackage
       # is a separate, permanent step.
       - name: Upload candidate
-        uses: haskell-actions/hackage-publish@v1
+        uses: haskell-actions/hackage-publish@v1.1
         with:
           hackageServer: https://hackage.haskell.org
           hackageToken: ${{ secrets.HACKAGE_AUTH_TOKEN }}
